@@ -5,6 +5,7 @@
 <ul class="bib">
 {%- for c in _chiavi -%}
 {%- assign _i = c | split: "~" | last | plus: 0 -%}
-{% include bib-voce.html v=_voci[_i] %}
+{%- assign _v = _voci[_i] -%}
+{% include bib-voce.html v=_v %}
 {%- endfor -%}
 </ul>
