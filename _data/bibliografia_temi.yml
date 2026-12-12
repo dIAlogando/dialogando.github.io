@@ -2,12 +2,19 @@
 # Ogni voce corrisponde a un file _data/bibliografia/<file>.json,
 # esportato da una collezione della biblioteca Zotero di gruppo
 # (tasto destro sulla collezione → Esporta collezione… → formato «CSL JSON»).
+# Una sezione senza voci non compare nella pagina.
 
-- file: ia-e-letteratura
-  titolo: IA e letteratura
+- file: generale
+  titolo: Per cominciare
+  descrizione: ""
+- file: fondamenti
+  titolo: Fondamenti tecnici
   descrizione: ""
 - file: filologia-digitale
-  titolo: Filologia e informatica umanistica
+  titolo: Digital Humanities e filologia
+  descrizione: ""
+- file: ia-e-letteratura
+  titolo: IA e letteratura
   descrizione: ""
 - file: ermeneutica
   titolo: Ermeneutica

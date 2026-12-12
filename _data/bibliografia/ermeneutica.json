@@ -1,1 +1,23 @@
-[]
+[
+  {
+    "id": "mazzarella2026",
+    "type": "book",
+    "title": "Critica della ragione digitale",
+    "publisher": "Castelvecchi",
+    "publisher-place": "Roma",
+    "collection-title": "Eliche",
+    "author": [
+      {
+        "family": "Mazzarella",
+        "given": "Eugenio"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    }
+  }
+]

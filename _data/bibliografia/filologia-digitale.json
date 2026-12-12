@@ -1,29 +1,74 @@
 [
   {
-    "id": "esempio-mccarty2005",
-    "type": "book",
-    "title": "Humanities Computing",
-    "publisher": "Palgrave Macmillan",
-    "publisher-place": "Basingstoke",
-    "author": [{"family": "McCarty", "given": "Willard"}],
-    "issued": {"date-parts": [[2005]]}
+    "id": "ciotti2023",
+    "type": "article-journal",
+    "title": "Minerva e il pappagallo. IA generativa e modelli linguistici nel laboratorio dell'umanista digitale",
+    "container-title": "Testo e Senso",
+    "issue": "26",
+    "page": "289-315",
+    "DOI": "10.58015/2036-2293/671",
+    "author": [
+      {
+        "family": "Ciotti",
+        "given": "Fabio"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    }
   },
   {
-    "id": "esempio-moretti2013",
-    "type": "book",
-    "title": "Distant Reading",
-    "publisher": "Verso",
-    "publisher-place": "London",
-    "author": [{"family": "Moretti", "given": "Franco"}],
-    "issued": {"date-parts": [[2013]]}
+    "id": "ciotti2026",
+    "type": "article-journal",
+    "title": "Una agenda sull'AI generativa per le Digital Humanities",
+    "container-title": "Umanistica Digitale",
+    "issue": "24",
+    "page": "1-14",
+    "DOI": "10.60923/issn.2532-8816/25557",
+    "author": [
+      {
+        "family": "Ciotti",
+        "given": "Fabio"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    }
   },
   {
-    "id": "esempio-pierazzo2015",
-    "type": "book",
-    "title": "Digital Scholarly Editing: Theories, Models and Methods",
-    "publisher": "Ashgate",
-    "publisher-place": "Farnham",
-    "author": [{"family": "Pierazzo", "given": "Elena"}],
-    "issued": {"date-parts": [[2015]]}
+    "id": "dagata2026",
+    "type": "paper-conference",
+    "title": "Per una formazione del filologo computazionale del futuro: Domain Specific Language e Large Language Model",
+    "container-title": "Atti del XV Convegno AIUCD (Cagliari 2026)",
+    "URL": "https://christiandagata.github.io/publication/2026-aiucd-filologo-computazionale",
+    "author": [
+      {
+        "family": "D'Agata",
+        "given": "Christian"
+      },
+      {
+        "family": "Del Grosso",
+        "given": "Angelo Mario"
+      },
+      {
+        "family": "Boschetti",
+        "given": "Federico"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    }
   }
 ]

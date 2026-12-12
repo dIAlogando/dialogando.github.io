@@ -1,20 +1,68 @@
 [
   {
-    "id": "esempio-crawford2021",
+    "id": "floridi2017",
     "type": "book",
-    "title": "Atlas of AI: Power, Politics, and the Planetary Costs of Artificial Intelligence",
-    "publisher": "Yale University Press",
-    "publisher-place": "New Haven",
-    "author": [{"family": "Crawford", "given": "Kate"}],
-    "issued": {"date-parts": [[2021]]}
-  },
-  {
-    "id": "esempio-floridi2022",
-    "type": "book",
-    "title": "Etica dell'intelligenza artificiale: sviluppi, opportunità, sfide",
+    "title": "La quarta rivoluzione. Come l'infosfera sta trasformando il mondo",
     "publisher": "Raffaello Cortina",
     "publisher-place": "Milano",
-    "author": [{"family": "Floridi", "given": "Luciano"}],
-    "issued": {"date-parts": [[2022]]}
+    "author": [
+      {
+        "family": "Floridi",
+        "given": "Luciano"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2017
+        ]
+      ]
+    }
+  },
+  {
+    "id": "floridi2022",
+    "type": "book",
+    "title": "Etica dell'intelligenza artificiale. Sviluppi, opportunità, sfide",
+    "publisher": "Raffaello Cortina",
+    "publisher-place": "Milano",
+    "author": [
+      {
+        "family": "Floridi",
+        "given": "Luciano"
+      }
+    ],
+    "editor": [
+      {
+        "family": "Durante",
+        "given": "Massimo"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    }
+  },
+  {
+    "id": "roncaglia2025",
+    "type": "book",
+    "title": "Filosofia dell'intelligenza artificiale",
+    "publisher": "Editoriale Corriere della Sera",
+    "publisher-place": "Milano",
+    "author": [
+      {
+        "family": "Roncaglia",
+        "given": "Gino"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    }
   }
 ]

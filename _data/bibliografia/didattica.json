@@ -1,1 +1,113 @@
-[]
+[
+  {
+    "id": "moriggi-pireddu2024",
+    "type": "book",
+    "title": "L'intelligenza artificiale e i suoi fantasmi",
+    "publisher": "Erickson",
+    "publisher-place": "Trento",
+    "ISBN": "979-12-5982-140-9",
+    "author": [
+      {
+        "family": "Moriggi",
+        "given": "Stefano"
+      },
+      {
+        "family": "Pireddu",
+        "given": "Mario"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    }
+  },
+  {
+    "id": "moriggi-pireddu2024b",
+    "type": "article-journal",
+    "title": "Apprendere (con) l'intelligenza artificiale",
+    "container-title": "Journal of Educational, Cultural and Psychological Studies (ECPS)",
+    "author": [
+      {
+        "family": "Moriggi",
+        "given": "Stefano"
+      },
+      {
+        "family": "Pireddu",
+        "given": "Mario"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    }
+  },
+  {
+    "id": "panciroli-rivoltella2025",
+    "type": "book",
+    "title": "IA in classe. Didattica con e sull'intelligenza artificiale",
+    "publisher": "Sanoma",
+    "collection-title": "Insegnare nel XXI secolo",
+    "editor": [
+      {
+        "family": "Panciroli",
+        "given": "Chiara"
+      },
+      {
+        "family": "Rivoltella",
+        "given": "Pier Cesare"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    }
+  },
+  {
+    "id": "manca2025",
+    "type": "article-journal",
+    "title": "Conloquia absentium. Le intelligenze generative tra prassi didattica e filologia del possibile",
+    "container-title": "Classico Contemporaneo",
+    "volume": "11",
+    "URL": "https://iris.unito.it/handle/2318/2107170",
+    "author": [
+      {
+        "family": "Manca",
+        "given": "Massimo"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    }
+  },
+  {
+    "id": "peppoloni2026",
+    "type": "book",
+    "title": "Fatto con l'IA, non dall'IA. Linguaggio, pensiero e didattica delle lingue nell'era dell'Intelligenza Artificiale generativa",
+    "author": [
+      {
+        "family": "Peppoloni",
+        "given": "Diana"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    }
+  }
+]

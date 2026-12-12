@@ -1,0 +1,95 @@
+[
+  {
+    "id": "ferrara2025",
+    "type": "book",
+    "title": "Le macchine del linguaggio. L'uomo allo specchio dell'intelligenza artificiale",
+    "publisher": "Einaudi",
+    "publisher-place": "Torino",
+    "author": [
+      {
+        "family": "Ferrara",
+        "given": "Alfio"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    }
+  },
+  {
+    "id": "lenci2025",
+    "type": "book",
+    "title": "Linguistica computazionale. Natural language processing e intelligenza artificiale",
+    "publisher": "Hoepli",
+    "publisher-place": "Milano",
+    "author": [
+      {
+        "family": "Lenci",
+        "given": "Alessandro"
+      },
+      {
+        "family": "Auriemma",
+        "given": "Serena"
+      },
+      {
+        "family": "Miliani",
+        "given": "Martina"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    }
+  },
+  {
+    "id": "jurafsky2026",
+    "type": "book",
+    "title": "Speech and Language Processing: An Introduction to Natural Language Processing, Computational Linguistics, and Speech Recognition with Language Models",
+    "edition": "3",
+    "note": "bozza online",
+    "URL": "https://web.stanford.edu/~jurafsky/slp3/",
+    "author": [
+      {
+        "family": "Jurafsky",
+        "given": "Daniel"
+      },
+      {
+        "family": "Martin",
+        "given": "James H."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    }
+  },
+  {
+    "id": "roncaglia2023",
+    "type": "book",
+    "title": "L'architetto e l'oracolo. Forme digitali del sapere da Wikipedia a ChatGPT",
+    "publisher": "Laterza",
+    "publisher-place": "Roma-Bari",
+    "author": [
+      {
+        "family": "Roncaglia",
+        "given": "Gino"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    }
+  }
+]
