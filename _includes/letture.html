@@ -1,0 +1,11 @@
+{%- comment -%} Una lettura per ciascuna sezione tematica non vuota, fino a 3 {%- endcomment -%}
+{%- assign n = 0 -%}
+<ul class="lista-laterale lista-letture">
+{%- for t in site.data.bibliografia_temi -%}
+{%- assign voci = site.data.bibliografia[t.file] -%}
+{%- if voci.size > 0 and n < 3 -%}
+{%- assign n = n | plus: 1 -%}{%- assign v = voci | first -%}{%- assign a = v.author | default: v.editor | first %}
+  <li><span class="mono materiale-tipo">{{ t.titolo }}</span><span>{{ a.family | default: a.literal }}, <cite>{{ v.title }}</cite>, {{ v.issued["date-parts"][0][0] }}</span></li>
+{%- endif -%}
+{%- endfor %}
+</ul>

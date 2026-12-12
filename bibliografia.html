@@ -1,0 +1,40 @@
+---
+title: Bibliografia
+etichetta: Letture
+sottotitolo: "Una bibliografia di lavoro, per temi e per incontro, curata dalla biblioteca Zotero di gruppo del seminario."
+---
+<nav class="indice mono" aria-label="Sezioni della bibliografia">
+  {%- for t in site.data.bibliografia_temi %}
+  {%- assign voci = site.data.bibliografia[t.file] -%}
+  {%- if voci.size > 0 %}<a href="#{{ t.file }}">{{ t.titolo }}</a>{% endif %}
+  {%- endfor %}
+  <a href="#per-incontro">Per incontro</a>
+</nav>
+
+{%- for t in site.data.bibliografia_temi %}
+{%- assign voci = site.data.bibliografia[t.file] -%}
+{%- if voci.size > 0 %}
+<section class="blocco" id="{{ t.file }}">
+  <h2 class="etichetta">{{ t.titolo }} <span class="tenue">· {{ voci.size }}</span></h2>
+  {%- if t.descrizione != "" %}<p>{{ t.descrizione }}</p>{% endif %}
+  {% include bib-lista.html voci=voci %}
+</section>
+{%- endif %}
+{%- endfor %}
+
+<section class="blocco" id="per-incontro">
+  <h2 class="etichetta">Per incontro</h2>
+  {%- assign n = 0 -%}
+  {%- assign ord_inc = site.incontri | sort: "numero" -%}
+  {%- for i in ord_inc %}
+  {%- if i.bibliografia != "" and i.bibliografia %}
+  {%- assign voci = site.data.bibliografia[i.bibliografia] -%}
+  {%- if voci.size > 0 %}
+  {%- assign n = n | plus: 1 -%}
+  <p class="blocco-titolo"><a href="{{ i.url | relative_url }}">{{ i.numero }}. {{ i.titolo }}</a></p>
+  {% include bib-lista.html voci=voci %}
+  {%- endif %}
+  {%- endif %}
+  {%- endfor %}
+  {%- if n == 0 %}<p class="vuoto">Le letture consigliate dai relatori saranno aggiunte qui incontro per incontro.</p>{% endif %}
+</section>

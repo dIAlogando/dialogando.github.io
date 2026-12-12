@@ -1,0 +1,11 @@
+---
+title: News
+etichetta: Dal seminario
+sottotitolo: "Annunci, interventi, resoconti degli incontri, call."
+---
+<div class="lista-articoli">
+  {%- for post in site.posts %}
+  {% include post-card.html post=post sommario=true %}
+  {%- endfor %}
+</div>
+<p class="mono tenue"><a href="{{ '/news/feed.xml' | relative_url }}">Feed RSS</a></p>

@@ -1,0 +1,76 @@
+---
+layout: default
+---
+{%- assign p = page -%}
+<article class="contenitore pagina incontro">
+  <header class="pagina-testa">
+    <p class="etichetta">Incontro {{ p.numero }} · {{ p.tipo }}{% if p.occasione %} <span class="tenue">· {{ p.occasione }}</span>{% endif %}</p>
+    <h1 class="pagina-titolo">{{ p.titolo }}</h1>
+    {%- if p.sottotitolo and p.sottotitolo != "" %}<p class="pagina-sottotitolo">{{ p.sottotitolo }}</p>{% endif %}
+  </header>
+
+  <div class="quando">
+    <div class="quando-data">
+      {%- if p.data_ora -%}
+      <span class="quando-giorno">{{ p.data_ora | date: "%-d" }}</span>
+      <span class="quando-mese"><span>{% include data.html d=p.data_ora formato="mese" %}</span><span class="mono">{% include data.html d=p.data_ora formato="giorno" %} · {{ p.data_ora | date: "%Y" }}</span></span>
+      {%- else -%}
+      <span class="quando-mese"><span>{{ p.data_testo }}</span><span class="mono">data da definire</span></span>
+      {%- endif -%}
+    </div>
+    <dl class="quando-info">
+      {%- if p.data_ora %}<div><dt class="etichetta">Ore</dt><dd>{% include data.html d=p.data_ora formato="ora" %}{% if p.ora_fine %}–{{ p.ora_fine }}{% endif %}</dd></div>{% endif %}
+      <div><dt class="etichetta">Dove</dt><dd>{% if p.modalita == "online" %}Online{% else %}{{ p.luogo }}{% endif %}</dd></div>
+      {%- if p.modalita == "online" or p.modalita == "mista" %}
+      <div><dt class="etichetta">Online</dt><dd>{% if p.link_online != "" and p.link_online %}<a href="{{ p.link_online }}">Link per il collegamento</a>{% else %}Link in arrivo{% endif %}</dd></div>
+      {%- endif %}
+    </dl>
+  </div>
+
+  <section class="blocco">
+    <h2 class="etichetta">Intervengono</h2>
+    <ul class="relatori">
+      {%- for r in p.relatori %}
+      <li><span class="relatore-nome">{{ r.nome }}</span>{% if r.affiliazione != "" and r.affiliazione %}<span class="relatore-aff">{{ r.affiliazione }}</span>{% endif %}</li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  {%- assign corpo = content | strip -%}
+  {%- if corpo != "" %}
+  <section class="blocco">
+    <h2 class="etichetta">Abstract</h2>
+    <div class="testo">{{ content }}</div>
+  </section>
+  {%- endif %}
+
+  {%- if p.locandina != "" and p.locandina %}
+  <section class="blocco">
+    <h2 class="etichetta">Locandina</h2>
+    <p><a class="freccia" href="{{ p.locandina | relative_url }}">Scarica la locandina</a></p>
+  </section>
+  {%- endif %}
+
+  {%- if p.materiali.size > 0 %}
+  <section class="blocco">
+    <h2 class="etichetta">Materiali</h2>
+    <ul class="materiali">
+      {%- for m in p.materiali %}
+      <li><span class="mono materiale-tipo">{{ m.tipo }}</span> <a href="{{ m.url | relative_url }}">{{ m.titolo }}</a>{% if m.licenza %} <span class="tenue">· {{ m.licenza }}</span>{% endif %}</li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+
+  {%- if p.bibliografia != "" and p.bibliografia %}
+  {%- assign voci = site.data.bibliografia[p.bibliografia] -%}
+  {%- if voci.size > 0 %}
+  <section class="blocco">
+    <h2 class="etichetta">Bibliografia dell’incontro</h2>
+    {% include bib-lista.html voci=voci %}
+  </section>
+  {%- endif %}
+  {%- endif %}
+
+  <p class="torna"><a class="freccia freccia--indietro" href="{{ '/incontri/' | relative_url }}">Tutti gli incontri</a></p>
+</article>

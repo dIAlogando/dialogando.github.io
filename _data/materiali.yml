@@ -1,0 +1,10 @@
+# Materiali NON legati a un singolo incontro.
+# (I materiali di un incontro si scrivono nell'intestazione del suo file in _incontri/.)
+# Campi: titolo, tipo (slide | dispensa | notebook | dataset | link), url, descrizione, licenza
+
+[]
+# - titolo: Glossario minimo dell'IA per umanisti
+#   tipo: dispensa
+#   url: /assets/materiali/glossario.pdf
+#   descrizione: ""
+#   licenza: CC BY 4.0

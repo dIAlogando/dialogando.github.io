@@ -1,0 +1,28 @@
+---
+layout: default
+---
+<article class="contenitore pagina">
+  <header class="pagina-testa">
+    <p class="etichetta">{{ page.categoria | default: "News" }} <span class="tenue">· {% include data.html d=page.date %}</span></p>
+    <h1 class="pagina-titolo pagina-titolo--news">{{ page.title }}</h1>
+    {%- if page.sommario %}<p class="pagina-sottotitolo">{{ page.sommario }}</p>{% endif %}
+    {%- if page.autore %}<p class="articolo-autore">di {{ page.autore }}</p>{% endif %}
+  </header>
+  {%- if page.immagine %}
+  <figure class="cornice articolo-figura"><img src="{{ page.immagine | relative_url }}" alt="{{ page.immagine_alt }}"></figure>
+  {%- endif %}
+  <div class="testo">
+    {{ content }}
+  </div>
+  {%- if page.materiali.size > 0 %}
+  <section class="blocco">
+    <h2 class="etichetta">Materiali</h2>
+    <ul class="materiali">
+      {%- for m in page.materiali %}
+      <li><span class="mono materiale-tipo">{{ m.tipo }}</span> <a href="{{ m.url | relative_url }}">{{ m.titolo }}</a>{% if m.licenza %} <span class="tenue">· {{ m.licenza }}</span>{% endif %}</li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+  <p class="torna"><a class="freccia freccia--indietro" href="{{ '/news/' | relative_url }}">Tutte le news</a></p>
+</article>

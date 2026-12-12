@@ -1,0 +1,16 @@
+<footer class="piede">
+  <div class="contenitore">
+  <div class="piede-riga">
+    <div class="piede-loghi">
+      {%- for e in site.data.enti %}
+      <div class="piede-logo">{% if e.url != "" %}<a href="{{ e.url }}">{% endif %}<img src="{{ e.logo | relative_url }}" alt="{{ e.nome }}" loading="lazy">{% if e.url != "" %}</a>{% endif %}</div>
+      {%- endfor %}
+      <div class="piede-logo">{% include marchio-mini.html %}</div>
+    </div>
+    <div class="piede-info mono">
+      <span>{{ site.title }} · {{ site.sottotitolo }}</span>
+      <span>Info: <a href="mailto:{{ site.email }}">{{ site.email }}</a> · <a href="{{ '/news/feed.xml' | relative_url }}">RSS</a> · <a href="https://github.com/{{ site.github }}">GitHub</a></span>
+    </div>
+  </div>
+  </div>
+</footer>

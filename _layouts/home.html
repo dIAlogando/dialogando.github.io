@@ -1,0 +1,55 @@
+---
+layout: default
+---
+<div class="contenitore home">
+  <section class="eroe">
+    <div class="eroe-testa">
+      <h1 class="eroe-marchio">{% include wordmark.html classe="marchio--grande" %}</h1>
+      <p class="eroe-sottotitolo">Seminario permanente di Letteratura, filologia, ermeneutica e <span class="acc">I</span>ntelligenza <span class="acc">A</span>rtificiale</p>
+    </div>
+    <figure class="cornice eroe-figura">
+      <img src="{{ '/assets/img/illustrazione.jpg' | relative_url }}" srcset="{{ '/assets/img/illustrazione-1200.jpg' | relative_url }} 1200w, {{ '/assets/img/illustrazione.jpg' | relative_url }} 2176w" sizes="(max-width: 1180px) 100vw, 1120px" width="2176" height="544" alt="Illustrazione: persone, androidi fatti di 0 e 1 e computer dialogano su un paesaggio che è un grande libro aperto">
+    </figure>
+  </section>
+
+  <section class="intro testo">
+    {{ content }}
+  </section>
+
+  <div class="home-griglia">
+    <div class="home-principale">
+      <div class="sezione-testa">
+        <h2 class="etichetta">Dal seminario</h2>
+        <a class="mono" href="{{ '/news/' | relative_url }}">Tutte le news →</a>
+      </div>
+      {%- for post in site.posts limit: 6 %}
+      {%- if forloop.first %}{% include post-card.html post=post grande=true %}
+      {%- else %}{% include post-card.html post=post sommario=true %}{% endif %}
+      {%- endfor %}
+    </div>
+
+    <aside class="home-laterale" aria-label="In evidenza">
+      {% include prossimo.html %}
+
+      <section class="riquadro">
+        <div class="sezione-testa">
+          <h2 class="etichetta">Materiali</h2>
+          <a class="mono" href="{{ '/materiali/' | relative_url }}">Tutti →</a>
+        </div>
+        {% include materiali-recenti.html limite=4 %}
+      </section>
+
+      <section class="riquadro">
+        <div class="sezione-testa">
+          <h2 class="etichetta">Letture</h2>
+          <a class="mono" href="{{ '/bibliografia/' | relative_url }}">Bibliografia →</a>
+        </div>
+        {% include letture.html %}
+      </section>
+
+      <section class="riquadro riquadro--segui">
+        <p class="mono"><a href="{{ '/news/feed.xml' | relative_url }}">Feed RSS delle news</a> · <a href="mailto:{{ site.email }}">Scrivici</a></p>
+      </section>
+    </aside>
+  </div>
+</div>

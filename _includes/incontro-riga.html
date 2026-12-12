@@ -1,0 +1,27 @@
+{%- assign i = include.i -%}
+<li class="riga">
+  <span class="riga-num">{{ i.numero }}</span>
+  <div class="riga-mese">
+    {%- if i.data_ora -%}
+    <span class="riga-mese-nome">{% include data.html d=i.data_ora formato="mese" %}</span>
+    <span class="mono riga-anno">{{ i.data_ora | date: "%Y" }}</span>
+    {%- else -%}
+    {%- assign _parti = i.data_testo | split: " " -%}
+    <span class="riga-mese-nome">{{ _parti | first }}</span>
+    <span class="mono riga-anno">{{ _parti | last }}</span>
+    {%- endif -%}
+  </div>
+  <div class="riga-corpo">
+    <span class="etichetta">{{ i.tipo }}{% if i.occasione %} · {{ i.occasione }}{% endif %}</span>
+    <a class="riga-titolo" href="{{ i.url | relative_url }}">{{ i.titolo }}</a>{% if i.sottotitolo != "" and i.sottotitolo %}<span class="riga-sotto">{{ i.sottotitolo }}</span>{% endif %}
+    <span class="riga-relatori">{% include relatori.html relatori=i.relatori %}</span>
+  </div>
+  <div class="riga-quando mono">
+    {%- if i.data_ora -%}
+    <span>{% include data.html d=i.data_ora formato="breve" %} · h {% include data.html d=i.data_ora formato="ora" %}{% if i.ora_fine %}–{{ i.ora_fine }}{% endif %}</span>
+    {%- else -%}
+    <span>data da definire</span>
+    {%- endif -%}
+    <span>{% if i.modalita == "online" %}online{% else %}{{ i.luogo }}{% endif %}{% if i.modalita == "mista" %} · anche online{% endif %}</span>
+  </div>
+</li>

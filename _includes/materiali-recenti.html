@@ -1,0 +1,16 @@
+{%- comment -%} Ultimi materiali da incontri, news e _data/materiali.yml. Parametro: limite {%- endcomment -%}
+{%- assign lim = include.limite | default: 4 -%}
+{%- assign n = 0 -%}
+<ul class="lista-laterale">
+{%- assign inc = site.incontri | sort: "numero" | reverse -%}
+{%- for i in inc -%}{%- for m in i.materiali -%}{%- if n < lim -%}{%- assign n = n | plus: 1 %}
+  <li><span class="mono materiale-tipo">{{ m.tipo }}</span><a href="{{ m.url | relative_url }}">{{ m.titolo }}</a><span class="tenue lista-fonte">{{ i.titolo }}</span></li>
+{%- endif -%}{%- endfor -%}{%- endfor -%}
+{%- for post in site.posts -%}{%- for m in post.materiali -%}{%- if n < lim -%}{%- assign n = n | plus: 1 %}
+  <li><span class="mono materiale-tipo">{{ m.tipo }}</span><a href="{{ m.url | relative_url }}">{{ m.titolo }}</a><span class="tenue lista-fonte">{{ post.title }}</span></li>
+{%- endif -%}{%- endfor -%}{%- endfor -%}
+{%- for m in site.data.materiali -%}{%- if n < lim -%}{%- assign n = n | plus: 1 %}
+  <li><span class="mono materiale-tipo">{{ m.tipo }}</span><a href="{{ m.url | relative_url }}">{{ m.titolo }}</a></li>
+{%- endif -%}{%- endfor %}
+</ul>
+{%- if n == 0 %}<p class="vuoto vuoto--piccolo">Slide, dispense e notebook degli incontri saranno pubblicati qui.</p>{% endif %}

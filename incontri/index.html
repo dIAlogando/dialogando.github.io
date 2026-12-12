@@ -1,0 +1,27 @@
+---
+title: Incontri
+etichetta: Calendario
+sottotitolo: "Il programma del seminario, anno per anno. Gli incontri vengono annunciati man mano."
+---
+{%- assign anni = site.incontri | group_by: "anno_accademico" | sort: "name" | reverse -%}
+{%- for a in anni %}
+{%- assign corrente = false -%}{%- if a.name == site.anno_accademico -%}{%- assign corrente = true -%}{%- endif -%}
+{%- assign ord = a.items | sort: "numero" -%}
+{%- assign totale = a.items.size -%}{%- if corrente -%}{%- assign totale = totale | plus: site.incontri_da_annunciare -%}{%- endif %}
+<section class="programma">
+  <div class="sezione-testa">
+    <h2 class="etichetta">Incontri {{ a.name | replace: "-", "–" }}</h2>
+    <span class="mono tenue">{{ totale }} incontri{% if corrente %} · programma in aggiornamento{% endif %}</span>
+  </div>
+  <ol class="righe">
+    {%- for i in ord %}{% include incontro-riga.html i=i %}{% endfor %}
+    {%- if corrente and site.incontri_da_annunciare > 0 -%}
+    {%- assign ultimo = ord | last -%}
+    {%- for k in (1..site.incontri_da_annunciare) -%}
+    {%- assign n = ultimo.numero | plus: k -%}
+    {% include riga-da-annunciare.html n=n %}
+    {%- endfor -%}
+    {%- endif %}
+  </ol>
+</section>
+{%- endfor %}

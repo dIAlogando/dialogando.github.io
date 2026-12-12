@@ -1,0 +1,20 @@
+[
+  {
+    "id": "esempio-crawford2021",
+    "type": "book",
+    "title": "Atlas of AI: Power, Politics, and the Planetary Costs of Artificial Intelligence",
+    "publisher": "Yale University Press",
+    "publisher-place": "New Haven",
+    "author": [{"family": "Crawford", "given": "Kate"}],
+    "issued": {"date-parts": [[2021]]}
+  },
+  {
+    "id": "esempio-floridi2022",
+    "type": "book",
+    "title": "Etica dell'intelligenza artificiale: sviluppi, opportunità, sfide",
+    "publisher": "Raffaello Cortina",
+    "publisher-place": "Milano",
+    "author": [{"family": "Floridi", "given": "Luciano"}],
+    "issued": {"date-parts": [[2022]]}
+  }
+]

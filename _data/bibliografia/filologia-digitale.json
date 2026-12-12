@@ -1,0 +1,29 @@
+[
+  {
+    "id": "esempio-mccarty2005",
+    "type": "book",
+    "title": "Humanities Computing",
+    "publisher": "Palgrave Macmillan",
+    "publisher-place": "Basingstoke",
+    "author": [{"family": "McCarty", "given": "Willard"}],
+    "issued": {"date-parts": [[2005]]}
+  },
+  {
+    "id": "esempio-moretti2013",
+    "type": "book",
+    "title": "Distant Reading",
+    "publisher": "Verso",
+    "publisher-place": "London",
+    "author": [{"family": "Moretti", "given": "Franco"}],
+    "issued": {"date-parts": [[2013]]}
+  },
+  {
+    "id": "esempio-pierazzo2015",
+    "type": "book",
+    "title": "Digital Scholarly Editing: Theories, Models and Methods",
+    "publisher": "Ashgate",
+    "publisher-place": "Farnham",
+    "author": [{"family": "Pierazzo", "given": "Elena"}],
+    "issued": {"date-parts": [[2015]]}
+  }
+]

@@ -1,0 +1,13 @@
+---
+layout: default
+---
+<article class="contenitore pagina">
+  <header class="pagina-testa">
+    {%- if page.etichetta %}<p class="etichetta">{{ page.etichetta }}</p>{% endif %}
+    <h1 class="pagina-titolo">{{ page.title }}</h1>
+    {%- if page.sottotitolo %}<p class="pagina-sottotitolo">{{ page.sottotitolo }}</p>{% endif %}
+  </header>
+  <div class="testo">
+    {{ content }}
+  </div>
+</article>

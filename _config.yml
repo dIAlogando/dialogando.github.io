@@ -1,0 +1,77 @@
+# ─────────────────────────────────────────────────────────────
+#  dIAlogando · Seminario permanente CINUM
+#  Configurazione del sito (dopo ogni modifica a questo file
+#  serve un nuovo push perché GitHub ricompili il sito)
+# ─────────────────────────────────────────────────────────────
+
+title: dIAlogando
+sottotitolo: "Seminario permanente di Letteratura, filologia, ermeneutica e Intelligenza Artificiale"
+description: >-
+  dIAlogando è il seminario permanente del CINUM – Centro di Informatica Umanistica
+  dell'Università di Catania dedicato a letteratura, filologia, ermeneutica e
+  intelligenza artificiale.
+lang: it_IT
+url: "https://dialogando.github.io"
+baseurl: ""
+
+# Anno accademico mostrato in testata e in home
+anno_accademico: "2026-2027"
+anno_accademico_esteso: "2026–2027"
+
+# Incontri del programma non ancora annunciati (compaiono come «Da annunciare»).
+# Quando ne annunci uno, crea il suo file in _incontri/ e abbassa questo numero.
+incontri_da_annunciare: 4
+
+ente: "CINUM · Centro di Informatica Umanistica"
+ateneo: "Università di Catania"
+email: christian.dagata@unict.it
+github: dIAlogando/dialogando.github.io
+
+# Voci del menu (in quest'ordine)
+menu:
+  - titolo: Incontri
+    url: /incontri/
+  - titolo: Chi siamo
+    url: /chi-siamo/
+  - titolo: News
+    url: /news/
+  - titolo: Materiali
+    url: /materiali/
+  - titolo: Bibliografia
+    url: /bibliografia/
+
+timezone: Europe/Rome
+markdown: kramdown
+kramdown:
+  input: GFM
+  smart_quotes: ["apos", "apos", "laquo", "raquo"]
+
+collections:
+  incontri:
+    output: true
+    permalink: /incontri/:path/
+
+defaults:
+  - scope: { path: "", type: incontri }
+    values: { layout: incontro }
+  - scope: { path: "", type: posts }
+    values: { layout: news }
+  - scope: { path: "" }
+    values: { layout: pagina }
+
+permalink: /news/:year/:month/:title/
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+feed:
+  path: news/feed.xml
+
+exclude:
+  - README.md
+  - LEGGIMI.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .github

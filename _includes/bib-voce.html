@@ -1,0 +1,23 @@
+{%- comment -%} Una voce bibliografica da CSL-JSON (export Zotero). Parametro: v {%- endcomment -%}
+{%- assign v = include.v -%}
+{%- assign autori = v.author | default: v.editor -%}
+<li class="bib-voce" id="{{ v.id }}">
+  {%- for a in autori -%}
+    {%- if a.literal -%}{{ a.literal }}{%- else -%}{%- if forloop.first -%}{{ a.family }}, {{ a.given }}{%- else -%}{{ a.given }} {{ a.family }}{%- endif -%}{%- endif -%}
+    {%- if forloop.rindex == 2 %} e {% elsif forloop.last == false %}, {% endif -%}
+  {%- endfor -%}
+  {%- if v.author == nil and v.editor %} (a cura di){% endif -%}
+  {%- assign anno = v.issued["date-parts"][0][0] | default: "s.d." -%}
+  {%- if autori %}, {% endif -%}
+  {%- if v.type == "book" or v.type == "thesis" or v.type == "report" -%}
+    <cite>{{ v.title }}</cite>
+  {%- else -%}
+    «{{ v.title }}»{% if v["container-title"] %}, in <cite>{{ v["container-title"] }}</cite>{% endif %}{% if v.volume %}, {{ v.volume }}{% endif %}{% if v.issue %}/{{ v.issue }}{% endif %}
+  {%- endif -%}
+  {%- if v["publisher-place"] %}, {{ v["publisher-place"] }}{% endif -%}
+  {%- if v.publisher %}, {{ v.publisher }}{% endif -%}
+  , {{ anno }}
+  {%- if v.page %}, pp. {{ v.page | replace: "-", "–" }}{% endif -%}
+  .
+  {%- if v.DOI %} <a class="bib-link mono" href="https://doi.org/{{ v.DOI }}">doi:{{ v.DOI }}</a>{% elsif v.URL %} <a class="bib-link mono" href="{{ v.URL }}">link</a>{% endif %}
+</li>

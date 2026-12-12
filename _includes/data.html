@@ -1,0 +1,10 @@
+{%- comment -%} Data in italiano. Parametri: d (data), formato: lungo | breve | mese | giorno | ora {%- endcomment -%}
+{%- assign _m = include.d | date: "%-m" | minus: 1 -%}
+{%- assign _g = include.d | date: "%w" | plus: 0 -%}
+{%- case include.formato -%}
+{%- when "breve" -%}{{ include.d | date: "%-d" }} {{ site.data.it.mesi_brevi[_m] }}
+{%- when "mese" -%}{{ site.data.it.mesi[_m] }}
+{%- when "giorno" -%}{{ site.data.it.giorni[_g] }}
+{%- when "ora" -%}{{ include.d | date: "%H:%M" }}
+{%- else -%}{{ site.data.it.giorni[_g] }} {{ include.d | date: "%-d" }} {{ site.data.it.mesi[_m] }} {{ include.d | date: "%Y" }}
+{%- endcase -%}

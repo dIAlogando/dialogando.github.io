@@ -1,0 +1,13 @@
+{%- assign post = include.post -%}
+<article class="articolo{% if include.grande %} articolo--grande{% endif %}">
+  {%- if post.immagine and include.grande %}
+  <a class="articolo-img cornice" href="{{ post.url | relative_url }}"><img src="{{ post.immagine | relative_url }}" alt="" loading="lazy"></a>
+  {%- endif %}
+  <p class="etichetta">{{ post.categoria | default: "News" }} <span class="tenue">· {% include data.html d=post.date formato="breve" %} {{ post.date | date: "%Y" }}</span></p>
+  <h3 class="articolo-titolo"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+  {%- if post.autore %}<p class="articolo-autore">di {{ post.autore }}</p>{% endif %}
+  {%- if include.grande or include.sommario %}
+  <p class="articolo-sommario">{% if post.sommario %}{{ post.sommario }}{% else %}{{ post.excerpt | strip_html | truncatewords: 45 }}{% endif %}</p>
+  {%- endif %}
+  {%- if include.grande %}<a class="freccia" href="{{ post.url | relative_url }}">Leggi</a>{% endif %}
+</article>

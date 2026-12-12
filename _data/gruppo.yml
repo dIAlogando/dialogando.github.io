@@ -1,0 +1,14 @@
+# Gruppo di lavoro di dIAlogando — una voce per persona.
+# Campi: nome, ruolo, affiliazione, link (pagina istituzionale/ORCID), bio (facoltativa)
+
+- nome: Christian D'Agata
+  ruolo: "[ruolo]"
+  affiliazione: Università di Catania
+  link: ""
+  bio: ""
+
+# - nome: Nome Cognome
+#   ruolo: "[ruolo]"
+#   affiliazione: Università di Catania
+#   link: https://orcid.org/0000-0000-0000-0000
+#   bio: ""

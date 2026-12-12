@@ -1,0 +1,10 @@
+{%- comment -%} Lista ordinata per cognome del primo autore. Parametro: voci (array CSL-JSON) {%- endcomment -%}
+{%- assign _voci = include.voci -%}
+{%- capture _chiavi -%}{%- for v in _voci -%}{%- assign _a = v.author | default: v.editor | first -%}{%- assign _k = _a.family | default: _a.literal | default: v.title -%}{{ _k | downcase }} {{ v.issued["date-parts"][0][0] }}~{{ forloop.index0 }}{% unless forloop.last %}^{% endunless %}{%- endfor -%}{%- endcapture -%}
+{%- assign _chiavi = _chiavi | split: "^" | sort -%}
+<ul class="bib">
+{%- for c in _chiavi -%}
+{%- assign _i = c | split: "~" | last | plus: 0 -%}
+{% include bib-voce.html v=_voci[_i] %}
+{%- endfor -%}
+</ul>

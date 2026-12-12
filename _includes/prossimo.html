@@ -1,0 +1,38 @@
+{%- comment -%}
+  Scheda «Prossimo incontro» (colonna laterale della home).
+  È il primo incontro con data_ora non ancora passata; se nessuno ha una data
+  futura, il primo incontro annunciato ma ancora senza data.
+  Il sito si ricompila ogni notte, quindi la scheda avanza da sola.
+{%- endcomment -%}
+{%- assign adesso = site.time | date: "%s" | plus: 0 -%}
+{%- assign datati = site.incontri | where_exp: "i", "i.data_ora != nil" | sort: "data_ora" -%}
+{%- assign p = nil -%}
+{%- for i in datati -%}
+  {%- assign t = i.data_ora | date: "%s" | plus: 10800 -%}
+  {%- if p == nil and t >= adesso -%}{%- assign p = i -%}{%- endif -%}
+{%- endfor -%}
+{%- if p == nil -%}
+  {%- assign p = site.incontri | where_exp: "i", "i.data_ora == nil" | sort: "numero" | first -%}
+{%- endif -%}
+<section class="scheda-prossimo" aria-labelledby="prossimo-titolo">
+  <p class="scheda-etichetta">Prossimo incontro</p>
+  {%- if p %}
+  <div class="scheda-data">
+    {%- if p.data_ora -%}
+    <span class="scheda-giorno">{{ p.data_ora | date: "%-d" }}</span>
+    <span class="scheda-mese">{% include data.html d=p.data_ora formato="mese" %}<small>{% include data.html d=p.data_ora formato="giorno" %} · ore {% include data.html d=p.data_ora formato="ora" %}{% if p.ora_fine %}–{{ p.ora_fine }}{% endif %}</small></span>
+    {%- else -%}
+    <span class="scheda-mese">{{ p.data_testo }}<small>data da definire</small></span>
+    {%- endif -%}
+  </div>
+  <p class="scheda-tipo">{{ p.tipo }}</p>
+  <h2 id="prossimo-titolo" class="scheda-titolo"><a href="{{ p.url | relative_url }}">{{ p.titolo }}</a></h2>
+  {%- if p.sottotitolo and p.sottotitolo != "" %}<p class="scheda-sottotitolo">{{ p.sottotitolo }}</p>{% endif %}
+  <p class="scheda-relatori">Con {% include relatori.html relatori=p.relatori %}</p>
+  <p class="scheda-luogo">{% if p.modalita == "online" %}Online{% else %}{{ p.luogo }}{% endif %}{% if p.modalita == "mista" %} · anche online{% endif %}</p>
+  <p class="scheda-azioni"><a href="{{ p.url | relative_url }}">Scheda dell’incontro →</a><a href="{{ '/incontri/' | relative_url }}">Calendario</a></p>
+  {%- else %}
+  <h2 id="prossimo-titolo" class="scheda-titolo">Da annunciare</h2>
+  <p class="scheda-azioni"><a href="{{ '/incontri/' | relative_url }}">Calendario →</a></p>
+  {%- endif %}
+</section>

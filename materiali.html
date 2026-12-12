@@ -1,0 +1,42 @@
+---
+title: Materiali
+etichetta: Risorse
+sottotitolo: "Slide, dispense e altri materiali degli incontri."
+---
+{%- assign con_materiali = site.incontri | where_exp: "i", "i.materiali.size > 0" | sort: "numero" -%}
+{%- assign post_materiali = site.posts | where_exp: "p", "p.materiali.size > 0" -%}
+{%- if con_materiali.size == 0 and site.data.materiali.size == 0 and post_materiali.size == 0 %}
+<p class="vuoto">I materiali saranno pubblicati qui dopo ciascun incontro.</p>
+{%- endif %}
+{%- for i in con_materiali %}
+<section class="blocco">
+  <h2 class="etichetta">Incontro {{ i.numero }} · {{ i.anno_accademico | replace: "-", "–" }}</h2>
+  <p class="blocco-titolo"><a href="{{ i.url | relative_url }}">{{ i.titolo }}</a></p>
+  <ul class="materiali">
+    {%- for m in i.materiali %}
+    <li><span class="mono materiale-tipo">{{ m.tipo }}</span> <a href="{{ m.url | relative_url }}">{{ m.titolo }}</a>{% if m.licenza %} <span class="tenue">· {{ m.licenza }}</span>{% endif %}</li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endfor %}
+{%- for post in post_materiali %}
+<section class="blocco">
+  <h2 class="etichetta">{{ post.categoria | default: "News" }} · {% include data.html d=post.date formato="breve" %} {{ post.date | date: "%Y" }}</h2>
+  <p class="blocco-titolo"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></p>
+  <ul class="materiali">
+    {%- for m in post.materiali %}
+    <li><span class="mono materiale-tipo">{{ m.tipo }}</span> <a href="{{ m.url | relative_url }}">{{ m.titolo }}</a>{% if m.licenza %} <span class="tenue">· {{ m.licenza }}</span>{% endif %}</li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endfor %}
+{%- if site.data.materiali.size > 0 %}
+<section class="blocco">
+  <h2 class="etichetta">Altri materiali</h2>
+  <ul class="materiali">
+    {%- for m in site.data.materiali %}
+    <li><span class="mono materiale-tipo">{{ m.tipo }}</span> <a href="{{ m.url | relative_url }}">{{ m.titolo }}</a>{% if m.descrizione != "" and m.descrizione %} — {{ m.descrizione }}{% endif %}{% if m.licenza %} <span class="tenue">· {{ m.licenza }}</span>{% endif %}</li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}

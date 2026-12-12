@@ -1,0 +1,1 @@
+{%- for r in include.relatori -%}{{ r.nome }}{% if forloop.rindex == 2 %} e {% elsif forloop.last == false %}, {% endif %}{%- endfor -%}

@@ -1,0 +1,4 @@
+# Nomi italiani per le date (Liquid restituisce solo i nomi inglesi)
+mesi: [gennaio, febbraio, marzo, aprile, maggio, giugno, luglio, agosto, settembre, ottobre, novembre, dicembre]
+mesi_brevi: [gen, feb, mar, apr, mag, giu, lug, ago, set, ott, nov, dic]
+giorni: [domenica, lunedì, martedì, mercoledì, giovedì, venerdì, sabato]

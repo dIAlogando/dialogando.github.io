@@ -1,0 +1,16 @@
+<header class="testata">
+  <div class="contenitore">
+    <div class="fascia mono">
+      <span>{{ site.ente }}</span>
+      <span>{{ site.ateneo }} · A.A. {{ site.anno_accademico_esteso }}</span>
+    </div>
+    <nav class="nav" aria-label="Menu principale">
+      <a class="nav-marchio" href="{{ '/' | relative_url }}">{% include wordmark.html %}</a>
+      <ul class="nav-voci">
+        {%- for v in site.menu %}
+        <li><a href="{{ v.url | relative_url }}"{% if page.url contains v.url %} aria-current="page"{% endif %}>{{ v.titolo }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+  </div>
+</header>

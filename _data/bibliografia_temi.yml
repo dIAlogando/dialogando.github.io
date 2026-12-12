@@ -1,0 +1,20 @@
+# Sezioni tematiche della Bibliografia.
+# Ogni voce corrisponde a un file _data/bibliografia/<file>.json,
+# esportato da una collezione della biblioteca Zotero di gruppo
+# (tasto destro sulla collezione → Esporta collezione… → formato «CSL JSON»).
+
+- file: ia-e-letteratura
+  titolo: IA e letteratura
+  descrizione: ""
+- file: filologia-digitale
+  titolo: Filologia e informatica umanistica
+  descrizione: ""
+- file: ermeneutica
+  titolo: Ermeneutica
+  descrizione: ""
+- file: didattica
+  titolo: Didattica
+  descrizione: ""
+- file: politica-ia
+  titolo: Etica e politica dell'IA
+  descrizione: ""
