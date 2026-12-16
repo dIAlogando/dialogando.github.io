@@ -5,7 +5,7 @@ numero: 1
 tipo: Incontro inaugurale
 occasione: Presentazione del Seminario permanente
 titolo: "Che cos’è l’IA?"
-sottotitolo: "Consapevolezza, didattica e politica"
+sottotitolo: "Teorie e pratiche"
 # data_ora: AAAA-MM-GG HH:MM:SS +01:00 (lasciare vuoto se da definire)
 data_ora: 2026-12-16 16:00:00 +01:00
 ora_fine: "18:00"              # facoltativo: ora di fine
